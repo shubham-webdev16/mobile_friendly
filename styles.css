@@ -1,0 +1,163 @@
+/* Base Styles (Mobile-First: Start with small screens) */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* Unique space gradient */
+    color: #e0e0e0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+header {
+    background: rgba(26, 26, 46, 0.9);
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: #00d4ff; /* Glowing accent */
+    text-shadow: 0 0 10px #00d4ff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+.hamburger {
+    display: none; /* Hidden on desktop */
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#hero {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #00d4ff;
+    box-shadow: 0 0 20px #00d4ff;
+    max-width: 100%; /* Responsive */
+    height: auto;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 20px 0;
+}
+
+.content-grid, .project-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.content-grid {
+    grid-template-columns: 1fr; /* Single column on mobile */
+}
+
+.project-grid {
+    grid-template-columns: 1fr; /* Single column on mobile */
+}
+
+.project img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(26, 26, 46, 0.9);
+}
+
+/* Media Query for Tablets and Mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide nav links */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(26, 26, 46, 0.95);
+        padding: 10px 0;
+    }
+    
+    .nav-links.active {
+        display: flex; /* Show when toggled (add JS for toggle if needed) */
+    }
+    
+    .hamburger {
+        display: block; /* Show hamburger */
+    }
+    
+    h1 {
+        font-size: 1.5rem; /* Reduce font size */
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr; /* Stack vertically */
+    }
+    
+    .project-grid {
+        grid-template-columns: 1fr; /* Stack projects */
+    }
+    
+    main {
+        padding: 10px; /* Reduce padding */
+    }
+    
+    #hero {
+        padding: 20px 0; /* Adjust spacing */
+    }
+}
+
+/* Additional Unique Touches for Desktop */
+@media (min-width: 769px) {
+    .content-grid {
+        grid-template-columns: 1fr 1fr; /* Two columns on desktop */
+    }
+    
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr); /* Two columns for projects */
+    }
+    
+    /* Add subtle animation */
+    .project:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s;
+    }
+}
